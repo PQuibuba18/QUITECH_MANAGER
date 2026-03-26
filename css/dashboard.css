@@ -1,0 +1,43 @@
+/* ============================================================
+   dashboard.css — Dashboard-specific & supplemental styles
+   ============================================================ */
+
+/* Stat card accent lines */
+.stat-card:nth-child(1) { border-top: 2px solid #3b82f6; }
+.stat-card:nth-child(2) { border-top: 2px solid #22c55e; }
+.stat-card:nth-child(3) { border-top: 2px solid #f59e0b; }
+.stat-card:nth-child(4) { border-top: 2px solid #ef4444; }
+
+/* Progress bars fade-in */
+@keyframes growBar {
+  from { width: 0 !important; }
+  to { /* runtime width */ }
+}
+
+/* Table hover highlight */
+tbody tr { transition: background .15s; }
+
+/* Login page specific */
+.login-box input:-webkit-autofill,
+.login-box input:-webkit-autofill:hover,
+.login-box input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff;
+  -webkit-box-shadow: 0 0 0px 1000px #0f172a inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Smooth page transitions */
+.page-content > * {
+  animation: fadeUp .25s ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Sticky sale panel */
+@media (max-width: 900px) {
+  .page-content > div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+}

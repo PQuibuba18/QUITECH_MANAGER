@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUITECH Manager — Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0f172a; --card: #1e293b; --primary: #3b82f6; --primary-dark: #2563eb;
+      --border: #334155; --text: #fff; --muted: #94a3b8;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Background decoration */
+    body::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(59,130,246,.12) 0%, transparent 70%);
+      top: -100px; left: -100px;
+      pointer-events: none;
+    }
+    body::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(59,130,246,.08) 0%, transparent 70%);
+      bottom: -50px; right: -50px;
+      pointer-events: none;
+    }
+    .grid-bg {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(59,130,246,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+    .login-wrapper {
+      width: 100%; max-width: 420px;
+      padding: 20px;
+      position: relative; z-index: 1;
+    }
+    .login-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 24px 80px rgba(0,0,0,.5);
+    }
+    .login-logo {
+      display: flex; flex-direction: column; align-items: center; gap: 16px;
+      margin-bottom: 36px;
+    }
+    .login-logo img {
+      height: 64px; width: auto;
+      filter: drop-shadow(0 4px 12px rgba(59,130,246,.3));
+    }
+    .login-logo h1 {
+      font-size: 22px; font-weight: 800;
+      color: var(--primary);
+      letter-spacing: .5px;
+    }
+    .login-logo p { font-size: 12px; color: var(--muted); text-align: center; }
+    .form-group { margin-bottom: 18px; }
+    .form-label {
+      display: block; margin-bottom: 7px;
+      font-size: 12px; font-weight: 600;
+      color: var(--muted); text-transform: uppercase; letter-spacing: .6px;
+    }
+    .input-wrap { position: relative; }
+    .input-icon {
+      position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); pointer-events: none;
+    }
+    .form-control {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px 12px 40px;
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59,130,246,.18); }
+    .form-control::placeholder { color: var(--muted); opacity: .6; }
+    .eye-toggle {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: var(--muted); cursor: pointer;
+      padding: 4px; border-radius: 4px; transition: color .2s;
+    }
+    .eye-toggle:hover { color: var(--text); }
+    .btn-login {
+      width: 100%; padding: 13px;
+      background: var(--primary); color: #fff;
+      border: none; border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px; font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      margin-top: 6px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-login:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(59,130,246,.4); }
+    .btn-login:active { transform: translateY(0); }
+    .error-msg {
+      display: none;
+      background: rgba(239,68,68,.12);
+      border: 1px solid rgba(239,68,68,.3);
+      color: #f87171;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      align-items: center; gap: 8px;
+    }
+    .error-msg.show { display: flex; }
+    .login-footer { text-align: center; margin-top: 28px; }
+    .login-footer span { font-size: 11px; color: var(--muted); }
+    @media (max-width: 480px) {
+      .login-box { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="login-wrapper">
+    <div class="login-box">
+      <div class="login-logo">
+        <img src="assets/logo.jpeg" alt="QUITECH Logo" />
+        <h1>QUITECH Manager</h1>
+        <p>Sistema de Gestão de Inventário e Vendas</p>
+      </div>
+
+      <div class="error-msg" id="errorMsg">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>Credenciais inválidas. Tente novamente.</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Utilizador</label>
+        <div class="input-wrap">
+          <span class="input-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          <input type="text" id="username" class="form-control" placeholder="Digite o utilizador" autocomplete="username" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Palavra-passe</label>
+        <div class="input-wrap">
+          <span class="input-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </span>
+          <input type="password" id="password" class="form-control" placeholder="Digite a palavra-passe" autocomplete="current-password" />
+          <button class="eye-toggle" id="eyeToggle" type="button">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" id="eyeIcon"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button class="btn-login" id="loginBtn">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        Entrar
+      </button>
+
+      <div class="login-footer">
+        <span>© 2025 QUITECH · Expandimos Limites</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Redirect if already authenticated
+    if (localStorage.getItem('auth') === 'true') {
+      window.location.href = 'pages/dashboard.html';
+    }
+
+    const CREDS = { username: 'Dquibuba', password: 'Oponente09$' };
+
+    document.getElementById('loginBtn').addEventListener('click', handleLogin);
+    document.getElementById('password').addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
+    document.getElementById('username').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('password').focus(); });
+
+    document.getElementById('eyeToggle').addEventListener('click', () => {
+      const pw = document.getElementById('password');
+      const icon = document.getElementById('eyeIcon');
+      if (pw.type === 'password') {
+        pw.type = 'text';
+        icon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+      } else {
+        pw.type = 'password';
+        icon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+      }
+    });
+
+    function handleLogin() {
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value;
+      const err = document.getElementById('errorMsg');
+      if (u === CREDS.username && p === CREDS.password) {
+        localStorage.setItem('auth', 'true');
+        document.getElementById('loginBtn').innerHTML = '✓ Autenticado…';
+        setTimeout(() => { window.location.href = 'pages/dashboard.html'; }, 400);
+      } else {
+        err.classList.add('show');
+        document.getElementById('password').value = '';
+        document.getElementById('password').focus();
+        setTimeout(() => err.classList.remove('show'), 3500);
+      }
+    }
+  </script>
+</body>
+</html>
